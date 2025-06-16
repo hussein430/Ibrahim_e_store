@@ -36,4 +36,17 @@ export class SignInService {
     const { token } = tResp;
     localStorage.setItem('accessToken', token);
   }
+  loadUserFromToken() {
+    const token = localStorage.getItem('accessToken');
+    if (!token) return;
+    this._apiService.get<ISigninResponse>('user/getmydata').subscribe({
+      next: (response) => {
+        this._userStore.setUserData(response);
+      },
+      error: (err) => {
+        console.error('Failed to load user from token', err);
+        this._userStore.clearUser();
+      },
+    });
+  }
 }
