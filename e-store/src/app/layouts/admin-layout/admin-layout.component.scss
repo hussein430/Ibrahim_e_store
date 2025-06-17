@@ -1,0 +1,26 @@
+.wrapper {
+  aside {
+  }
+  .side-nav-item {
+    padding: 8px;
+    border-bottom: 1px solid white;
+    a {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      border-radius: 5px;
+      padding: 7px;
+      &:hover {
+        background-color: rgb(87, 87, 87);
+        color: white;
+      }
+    }
+    img {
+      height: 40px;
+      width: 40px;
+    }
+  }
+  .active {
+    background-color: rgb(87, 87, 87);
+  }
+}

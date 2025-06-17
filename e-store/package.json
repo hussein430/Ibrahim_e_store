@@ -19,7 +19,7 @@
     "@angular/platform-browser-dynamic": "^19.2.0",
     "@angular/platform-server": "^19.2.0",
     "@angular/router": "^19.2.0",
-    "@angular/ssr": "^19.2.3",
+    "@angular/ssr": "^19.2.14",
     "@ngrx/signals": "^19.2.1",
     "@ngrx/store": "^19.2.1",
     "@primeng/themes": "^19.1.3",
