@@ -1,7 +1,7 @@
 import { inject, Injectable } from '@angular/core';
 import { ApiService } from '../../../shared/services/api.service';
 import { Router } from '@angular/router';
-import { ISigninResponse } from '../../types/signin-response';
+import { IAuthResponse } from '../../types/auth-response';
 import { UserStore } from '../../stores/auth-store.service';
 
 @Injectable()
@@ -11,7 +11,7 @@ export class SignInService {
   private readonly _userStore = inject(UserStore);
 
   private signINSorceData(email: string, password: string) {
-    return this._apiService.post<ISigninResponse>('auth/signin', {
+    return this._apiService.post<IAuthResponse>('auth/signin', {
       email,
       password,
     });
@@ -39,7 +39,7 @@ export class SignInService {
   loadUserFromToken() {
     const token = localStorage.getItem('accessToken');
     if (!token) return;
-    this._apiService.get<ISigninResponse>('user/getmydata').subscribe({
+    this._apiService.get<IAuthResponse>('user/getmydata').subscribe({
       next: (response) => {
         this._userStore.setUserData(response);
       },

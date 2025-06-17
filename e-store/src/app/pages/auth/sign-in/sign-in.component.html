@@ -8,6 +8,10 @@
           <label for="email">email</label>
           <input pInputText id="email" type="text" formControlName="email" />
         </div>
+        @if(signinForm.get('email')?.invalid &&
+        signinForm.get('email')?.touched){
+        <small class="text-red-500">Please enter a valid email address.</small>
+        }
         <div class="flex flex-col gap-2">
           <label for="password">Password</label>
           <input
@@ -17,6 +21,10 @@
             formControlName="password"
           />
         </div>
+        @if(signinForm.get('password')?.invalid &&
+        signinForm.get('password')?.touched){
+        <small class="text-red-500">Password required.</small>
+        }
       </form>
       <div class="flex">
         <p-button
@@ -43,6 +51,7 @@
         severity="success"
         class="w-full max-w-[17.35rem]"
         styleClass="w-full mx-auto"
+        (onClick)="OnSignUp()"
       />
     </div>
   </div>

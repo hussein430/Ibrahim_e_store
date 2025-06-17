@@ -18,7 +18,7 @@ export class AppComponent {
   private platformId = inject(PLATFORM_ID);
   ngOnInit() {
     if (isPlatformBrowser(this.platformId)) {
-        this.signInService.loadUserFromToken();
+      this.signInService.loadUserFromToken();
     }
   }
 }

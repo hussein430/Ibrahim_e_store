@@ -7,5 +7,4 @@ export interface IUserData {
   address: any[];
   wishlist: any[];
   active: boolean;
-
 }

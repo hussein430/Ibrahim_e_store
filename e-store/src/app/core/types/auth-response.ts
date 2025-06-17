@@ -1,6 +1,6 @@
 import { IUserData } from './user-data';
 
-export interface ISigninResponse {
+export interface IAuthResponse {
   status: string;
   token: string;
   data: IUserData;

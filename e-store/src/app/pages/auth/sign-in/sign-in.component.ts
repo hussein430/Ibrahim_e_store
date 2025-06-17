@@ -10,6 +10,7 @@ import {
 } from '@angular/forms';
 import { SignInService } from '../../../core/services/auth/sign-in.service';
 import { ApiService } from '../../../shared/services/api.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-sign-in',
@@ -21,7 +22,7 @@ import { ApiService } from '../../../shared/services/api.service';
 })
 export class SignInComponent implements OnInit {
   private readonly _signInService = inject(SignInService);
-
+  private readonly _router = inject(Router);
   signinForm!: FormGroup<{
     email: FormControl<string>;
     password: FormControl<string>;
@@ -45,5 +46,8 @@ export class SignInComponent implements OnInit {
 
     const { email, password } = this.signinForm.value;
     this._signInService.login(email!, password!);
+  }
+  OnSignUp() {
+    this._router.navigate(['auth', 'sign-up']);
   }
 }

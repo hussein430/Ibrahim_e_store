@@ -7,10 +7,10 @@ import {
   withMethods,
   withState,
 } from '@ngrx/signals';
-import { ISigninResponse } from '../types/signin-response';
+import { IAuthResponse } from '../types/auth-response';
 
 export type UserState = {
-  user: ISigninResponse['data'] | null;
+  user: IAuthResponse['data'] | null;
   token: string | null;
 };
 
@@ -27,7 +27,7 @@ export const UserStore = signalStore(
     isAdmin: computed(() => user()?.role === 'admin'),
   })),
   withMethods((store) => ({
-    setUserData(response: ISigninResponse) {
+    setUserData(response: IAuthResponse) {
       patchState(store, {
         user: response.data,
         token: response.token,
