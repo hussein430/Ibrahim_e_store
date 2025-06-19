@@ -1,18 +1,17 @@
 .wrapper {
   aside {
+    background-color: #8c00ff;
   }
   .side-nav-item {
     padding: 8px;
-    border-bottom: 1px solid white;
     a {
       display: flex;
       align-items: center;
       gap: 5px;
       border-radius: 5px;
-      padding: 7px;
+      color: #ffffff;
       &:hover {
-        background-color: rgb(87, 87, 87);
-        color: white;
+        background-color: #10b981;
       }
     }
     img {
@@ -21,6 +20,19 @@
     }
   }
   .active {
-    background-color: rgb(87, 87, 87);
+    background-color: #10b981;
+  }
+  .contect {
+    display: flex;
+    align-items: center; // vertical centering
+    justify-content: center; // horizontal centering
+    height: 100%;
+    min-height: 100vh; // ensure full screen height
+    text-align: center;
+
+    .contect-inner {
+      width: 100%;
+      max-width: 800px; // prevents it from becoming too wide
+    }
   }
 }

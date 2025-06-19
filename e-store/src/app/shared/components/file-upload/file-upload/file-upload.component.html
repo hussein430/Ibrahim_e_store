@@ -1,0 +1,23 @@
+<div class="upload-container" (click)="triggerFileInput()">
+  <div>
+    <p-image
+      src="assets/icons/upload-svgrepo-com.svg"
+      alt="Upload File Icon"
+      width="40"
+    />
+  </div>
+
+  <label> Click to select or drag & drop an image </label>
+  @if(previewUrl){
+  <div class="preview-container">
+    <p-image [src]="previewUrl" alt="Image preview" />
+  </div>
+  }
+  <input
+    type="file"
+    accept="image/*"
+    #fileInput
+    (change)="onFileChange($event)"
+    hidden
+  />
+</div>

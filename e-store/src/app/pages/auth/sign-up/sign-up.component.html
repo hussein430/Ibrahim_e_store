@@ -55,12 +55,10 @@
         <small class="text-red-500">Please enter a valid phone number.</small>
         }
       </form>
-      <div class="flex">
+      <div>
         <p-button
           label="Sign Up"
           icon="pi pi-user"
-          class="w-full max-w-[17.35rem]"
-          styleClass="w-full mx-auto"
           (onClick)="OnSubmit()"
           [disabled]="signupForm.invalid"
         />
@@ -78,9 +76,6 @@
       <p-button
         label="Login"
         icon="pi pi-user-plus"
-        severity="success"
-        class="w-full max-w-[17.35rem]"
-        styleClass="w-full mx-auto"
         (onClick)="OnSignIn()"
       />
     </div>

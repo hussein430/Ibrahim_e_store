@@ -1,84 +1,117 @@
 <div class="wrapper min-h-screen grid grid-cols-1 md:grid-cols-[250px_1fr]">
   <!-- Sidebar / Menu -->
-  <aside class="p-4 md:min-h-screen border-r">
+  <aside class="p-4 md:min-h-screen">
+    <div class="side-nav-item">
+      <p-toggleswitch [(ngModel)]="checked" (onChange)="toggleTheme()">
+        <ng-template #handle let-checked="checked">
+          @if(checked){
+          <i class="pi pi-sun"></i>
+
+          }@else {
+
+          <i class="pi pi-moon"></i>
+
+          }
+        </ng-template>
+      </p-toggleswitch>
+    </div>
     <div>
-      <span class="main-title text-sm font-semibold"
-        >Welcome, {{ Userstore.user()?.name }}</span
-      >
+      <span>Welcome, {{ Userstore.user()?.name }}</span>
     </div>
 
     <div class="side-nav-item">
       <a routerLink="add-brand" routerLinkActive="active">
-        <img
-          src="assets/icons/tags-category-categories-labels-svgrepo-com.svg"
-          alt="Add Brand Icon"
-        />
+        <div>
+          <p-image
+            src="assets/icons/tags-category-categories-labels-svgrepo-com.svg"
+            alt="Add Brand Icon"
+            width="30"
+          />
+        </div>
         <span>Add Brand</span>
       </a>
     </div>
     <div class="side-nav-item">
       <a routerLink="add-category" routerLinkActive="active">
-        <img
-          src="assets/icons/product-svgrepo-com.svg"
-          alt="Add Category Icon"
-        />
+        <div>
+          <p-image
+            src="assets/icons/product-svgrepo-com.svg"
+            alt="Add Category Icon"
+            width="30"
+          />
+        </div>
         <span>Add Category</span>
       </a>
     </div>
     <div class="side-nav-item">
       <a routerLink="add-products" routerLinkActive="active">
-        <img
-          src="assets/icons/category-svgrepo-com.svg"
-          alt="Add Products Icon"
-        />
+        <div>
+          <p-image
+            src="assets/icons/category-svgrepo-com.svg"
+            alt="Add Products Icon"
+            width="30"
+          />
+        </div>
         <span>Add Products</span>
       </a>
     </div>
     <div class="side-nav-item">
       <a routerLink="add-subcategory" routerLinkActive="active">
-        <img
-          src="assets/icons/category-new-svgrepo-com.svg"
-          alt=">Add Subcategory Icon"
-        />
+        <div>
+          <p-image
+            src="assets/icons/category-new-svgrepo-com.svg"
+            alt=">Add Subcategory Icon"
+            width="30"
+          />
+        </div>
         <span>Add Subcategory</span>
       </a>
     </div>
     <div class="side-nav-item">
       <a routerLink="all-orders" routerLinkActive="active">
-        <img src="assets/icons/order-1-svgrepo-com.svg" alt="All Orders Icon" />
+        <div>
+          <p-image
+            src="assets/icons/order-1-svgrepo-com.svg"
+            alt="All Orders Icon"
+            width="30"
+          />
+        </div>
         <span>All Orders</span>
       </a>
     </div>
     <div class="side-nav-item">
       <a routerLink="all-products" routerLinkActive="active">
-        <img
-          src="assets/icons/product-management-svgrepo-com.svg"
-          alt="All Products Icon"
-        />
+        <div>
+          <p-image
+            src="assets/icons/product-management-svgrepo-com.svg"
+            alt="All Products Icon"
+            width="30"
+          />
+        </div>
         <span>All Products</span>
       </a>
     </div>
     <div class="side-nav-item">
       <a routerLink="all-order-details" routerLinkActive="active">
-        <img
-          src="assets/icons/order-svgrepo-com.svg"
-          alt="All Orders Details Icon"
-        />
+        <div>
+          <p-image
+            src="assets/icons/order-svgrepo-com.svg"
+            alt="All Orders Details Icon"
+            width="30"
+          />
+        </div>
         <span>All Orders Details</span>
       </a>
     </div>
     <div class="side-nav-item">
-      <button
-        (click)="onLogout()"
-        class="bg-red-500 hover:bg-red-600 text-white py-2 px-4 rounded w-full"
-      >
-        Log out
-      </button>
+      <p-button label="Log out" (onClick)="onLogout()" />
     </div>
   </aside>
 
   <!-- Main Content Area -->
-  <main class="p-4">
-    <router-outlet></router-outlet>
+  <main class="contect">
+    <div class="contect-inner">
+      <router-outlet></router-outlet>
+    </div>
   </main>
 </div>

@@ -40,7 +40,7 @@ class ApiFeatures {
   search() {
     if (this.allQueres?.keyword?.trim()) {
       const searchQuery = this.allQueres.keyword.trim();
-      const searchFields = ["title", "description", "name"]; // يمكنك تعديل الحقول هنا
+      const searchFields = ["title", "description", "name"];
 
       const query = {
         $or: searchFields.map((field) => ({

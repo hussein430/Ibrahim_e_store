@@ -1,1 +1,18 @@
-<p>add-brand works!</p>
+<div class="wrapper">
+  <div>
+    <label for="file">Select brand image</label>
+    <app-file-upload></app-file-upload>
+  </div>
+  <label for="brand-name">Brand name</label>
+  <input
+    pInputText
+    id="brand-name"
+    type="text"
+    formControlName="name"
+    pSize="large"
+    placeholder="Brand Name"
+  />
+  <div>
+    <p-button (click)="OnSubmit()" label="Save" />
+  </div>
+</div>

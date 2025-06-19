@@ -1,3 +1,42 @@
-/* You can add global styles to this file, and also import other style files */
 @import "tailwindcss";
 @import "primeicons/primeicons.css";
+
+/* ==== CSS Variables (Theme Tokens) ==== */
+
+:root {
+  --primary: #8c00ff; /* Clean, modern blue */
+  --primary-hover: #a538ff;
+  --on-primary: #ffffff;
+
+  --bg: #f9fafb; /* Clean light background */
+  --surface: #ffffff; /* White surface for cards and inputs */
+  --on-surface: #1f2937; /* Slate-900 from Tailwind – clean dark text */
+
+  --link: #141414; /* Blue-400 */
+  --link-hover: #5e5e5e; /* Blue-300 */
+
+  --img-border: #e5e7eb; /* Gray-200 – soft border */
+
+  --font-family: "Inter", "Segoe UI", "Roboto", sans-serif;
+}
+
+.dark {
+  --primary: #8c00ff; /* Clean, modern blue */
+  --primary-hover: #a538ff;
+  --on-primary: #ffffff;
+
+  --bg: #111827; /* Gray-900 – dark background */
+  --surface: #1f2937; /* Gray-800 – for cards/surfaces */
+  --on-surface: #f3f4f6; /* Gray-100 – light text for dark bg */
+
+  --link: #bcd6f7; /* Blue-400 */
+  ---link-hover: #93c5fd; /* Blue-300 */
+
+  --img-border: #374151; /* Gray-700 – subtle border */
+
+  --font-family: "Inter", "Segoe UI", "Roboto", sans-serif;
+}
+
+body {
+  font-family: var(--font-family);
+}
