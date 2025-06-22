@@ -5,9 +5,6 @@ import {
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
-import { ButtonModule } from 'primeng/button';
-import { DividerModule } from 'primeng/divider';
-import { InputTextModule } from 'primeng/inputtext';
 import { ApiService } from '../../../shared/services/api.service';
 import { Router } from '@angular/router';
 import { SignUpService } from '../../../core/services/auth/sign-up.service';
@@ -15,7 +12,7 @@ import { ISignUp } from '../../../core/types/sign-up';
 
 @Component({
   selector: 'app-sign-up',
-  imports: [DividerModule, ButtonModule, InputTextModule, ReactiveFormsModule],
+  imports: [ReactiveFormsModule],
   templateUrl: './sign-up.component.html',
   styleUrl: './sign-up.component.scss',
   providers: [ApiService, SignUpService],

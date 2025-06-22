@@ -1,49 +1,73 @@
 <div class="card">
-  <div class="flex flex-col md:flex-row">
-    <div
-      class="w-full md:w-5/12 flex flex-col items-center justify-center gap-3 py-5"
-    >
-      <form [formGroup]="signinForm">
-        <div class="flex flex-col gap-2">
-          <label for="email">email</label>
-          <input pInputText id="email" type="text" formControlName="email" />
-        </div>
-        @if(signinForm.get('email')?.invalid &&
-        signinForm.get('email')?.touched){
-        <small class="text-red-500">Please enter a valid email address.</small>
-        }
-        <div class="flex flex-col gap-2">
-          <label for="password">Password</label>
+  <div class="form-container">
+    <!-- Left: Login Form -->
+    <div class="login-form-wrapper">
+      <form [formGroup]="signinForm" class="login-form">
+        <!-- Email -->
+        <div class="form-group">
+          <label for="email" class="form-label">Email</label>
           <input
-            pInputText
+            id="email"
+            type="text"
+            formControlName="email"
+            class="form-input"
+          />
+          @if (signinForm.get('email')?.invalid &&
+          signinForm.get('email')?.touched) {
+          <small class="error-message"
+            >Please enter a valid email address.</small
+          >
+          }
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+          <label for="password" class="form-label">Password</label>
+          <input
             id="password"
             type="password"
             formControlName="password"
+            class="form-input"
           />
+          @if (signinForm.get('password')?.invalid &&
+          signinForm.get('password')?.touched) {
+          <small class="error-message">Password required.</small>
+          }
         </div>
-        @if(signinForm.get('password')?.invalid &&
-        signinForm.get('password')?.touched){
-        <small class="text-red-500">Password required.</small>
-        }
       </form>
-      <div class="flex">
-        <p-button label="Login" icon="pi pi-user" (onClick)="OnSubmit()" />
+
+      <!-- Login Button -->
+      <div class="form-actions">
+        <button
+          [disabled]="signinForm.invalid"
+          (click)="OnSubmit()"
+          class="btn btn-primary"
+        >
+          Login
+        </button>
       </div>
     </div>
-    <div class="w-full md:w-2/12">
-      <p-divider layout="vertical" class="!hidden md:!flex"
-        ><b>OR</b></p-divider
-      >
-      <p-divider layout="horizontal" class="!flex md:!hidden" align="center"
-        ><b>OR</b></p-divider
-      >
+
+    <!-- Divider -->
+    <div class="divider-container">
+      <!-- Vertical Divider on Desktop -->
+      <div class="divider-vertical">
+        <div class="divider-line"></div>
+        <span class="divider-text">OR</span>
+        <div class="divider-line"></div>
+      </div>
+
+      <!-- Horizontal Divider on Mobile -->
+      <div class="divider-horizontal">
+        <div class="divider-line"></div>
+        <span class="divider-text">OR</span>
+        <div class="divider-line"></div>
+      </div>
     </div>
-    <div class="w-full md:w-5/12 flex items-center justify-center py-5">
-      <p-button
-        label="Sign Up"
-        icon="pi pi-user-plus"
-        (onClick)="OnSignUp()"
-      />
+
+    <!-- Right: Sign Up -->
+    <div class="signup-button-wrapper">
+      <button (click)="OnSignUp()" class="btn btn-secondary">Sign Up</button>
     </div>
   </div>
 </div>

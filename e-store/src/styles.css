@@ -1,42 +1,157 @@
-@import "tailwindcss";
-@import "primeicons/primeicons.css";
+@import "./styles/buttons.css";
+@import "./styles/inputs.css";
 
-/* ==== CSS Variables (Theme Tokens) ==== */
+/* Global CSS Reset & Base Styles with Color Variables and Manual Dark Mode */
 
+/* Light Mode (default) */
 :root {
-  --primary: #8c00ff; /* Clean, modern blue */
-  --primary-hover: #a538ff;
-  --on-primary: #ffffff;
+  --color-primary: #007bff;
+  --color-primary-dark: #0056b3;
+  --color-primary-light: #66b2ff;
 
-  --bg: #f9fafb; /* Clean light background */
-  --surface: #ffffff; /* White surface for cards and inputs */
-  --on-surface: #1f2937; /* Slate-900 from Tailwind – clean dark text */
+  --color-secondary: #6c757d;
+  --color-secondary-dark: #494f54;
+  --color-secondary-light: #a6a9ad;
 
-  --link: #141414; /* Blue-400 */
-  --link-hover: #5e5e5e; /* Blue-300 */
+  --color-success: #28a745;
+  --color-warning: #ffc107;
+  --color-danger: #dc3545;
 
-  --img-border: #e5e7eb; /* Gray-200 – soft border */
+  --color-black: #000000;
+  --color-white: #ffffff;
+  --color-gray-light: #f8f9fa;
+  --color-gray-medium: #ced4da;
+  --color-gray-dark: #495057;
 
-  --font-family: "Inter", "Segoe UI", "Roboto", sans-serif;
+  --color-bg-primary: var(--color-white);
+  --color-bg-secondary: var(--color-gray-light);
+  --color-bg-accent: var(--color-primary-light);
+
+  --color-text-primary: var(--color-black);
+  --color-text-secondary: var(--color-secondary-dark);
 }
 
-.dark {
-  --primary: #8c00ff; /* Clean, modern blue */
-  --primary-hover: #a538ff;
-  --on-primary: #ffffff;
+/* Dark Mode (manual toggle via .dark-theme class) */
+.dark-theme {
+  --color-primary: #3399ff;
+  --color-primary-dark: #1a73e8;
+  --color-primary-light: #66b2ff;
 
-  --bg: #111827; /* Gray-900 – dark background */
-  --surface: #1f2937; /* Gray-800 – for cards/surfaces */
-  --on-surface: #f3f4f6; /* Gray-100 – light text for dark bg */
+  --color-secondary: #adb5bd;
+  --color-secondary-dark: #d1d5db;
+  --color-secondary-light: #6c757d;
 
-  --link: #bcd6f7; /* Blue-400 */
-  ---link-hover: #93c5fd; /* Blue-300 */
+  --color-success: #4ade80;
+  --color-warning: #facc15;
+  --color-danger: #f87171;
 
-  --img-border: #374151; /* Gray-700 – subtle border */
+  --color-black: #000000;
+  --color-white: #ffffff;
+  --color-gray-light: #212529;
+  --color-gray-medium: #343a40;
+  --color-gray-dark: #e9ecef;
 
-  --font-family: "Inter", "Segoe UI", "Roboto", sans-serif;
+  --color-bg-primary: var(--color-black);
+  --color-bg-secondary: var(--color-gray-light);
+  --color-bg-accent: var(--color-primary-dark);
+
+  --color-text-primary: var(--color-white);
+  --color-text-secondary: var(--color-secondary-light);
 }
 
+/* Reset margins, paddings, borders */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  border: 0;
+  vertical-align: baseline;
+}
+
+/* Base html and body */
 body {
-  font-family: var(--font-family);
+  min-height: 100vh;
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  scroll-behavior: smooth;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body,
+html,
+button,
+a {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Images responsive */
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Remove list styles */
+ul,
+ol {
+  list-style: none;
+}
+
+/* Anchor tags */
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+a:hover,
+a:focus {
+  color: var(--color-primary-dark);
+  text-decoration: underline;
+}
+
+/* Buttons and form inputs inherit font */
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+/* Tables */
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+/* Utility: visually hidden */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
 }

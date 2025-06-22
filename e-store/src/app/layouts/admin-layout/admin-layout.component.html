@@ -1,116 +1,105 @@
-<div class="wrapper min-h-screen grid grid-cols-1 md:grid-cols-[250px_1fr]">
+<div class="wrapper">
   <!-- Sidebar / Menu -->
-  <aside class="p-4 md:min-h-screen">
-    <div class="side-nav-item">
-      <p-toggleswitch [(ngModel)]="checked" (onChange)="toggleTheme()">
-        <ng-template #handle let-checked="checked">
-          @if(checked){
-          <i class="pi pi-sun"></i>
-
-          }@else {
-
-          <i class="pi pi-moon"></i>
-
-          }
-        </ng-template>
-      </p-toggleswitch>
+  <aside class="sidebar">
+    <div class="theme-toggle">
+      <label class="switch">
+        <input
+          type="checkbox"
+          [checked]="themeService.isDarkMode()"
+          (change)="toggleTheme()"
+        />
+        <span class="slider"></span>
+      </label>
+      <span class="toggle-label">
+        {{ themeService.isDarkMode() ? "Dark Mode" : "Light Mode" }}
+      </span>
     </div>
-    <div>
+    <!-- Welcome Message -->
+    <div class="welcome-message">
       <span>Welcome, {{ Userstore.user()?.name }}</span>
     </div>
 
-    <div class="side-nav-item">
-      <a routerLink="add-brand" routerLinkActive="active">
-        <div>
-          <p-image
-            src="assets/icons/tags-category-categories-labels-svgrepo-com.svg"
-            alt="Add Brand Icon"
-            width="30"
-          />
-        </div>
+    <!-- Navigation Links -->
+    <nav class="nav-links">
+      <a routerLink="add-brand" routerLinkActive="active" class="nav-item">
+        <img
+          src="assets/icons/tags-category-categories-labels-svgrepo-com.svg"
+          alt="Add Brand Icon"
+          width="30"
+        />
         <span>Add Brand</span>
       </a>
-    </div>
-    <div class="side-nav-item">
-      <a routerLink="add-category" routerLinkActive="active">
-        <div>
-          <p-image
-            src="assets/icons/product-svgrepo-com.svg"
-            alt="Add Category Icon"
-            width="30"
-          />
-        </div>
+
+      <a routerLink="add-category" routerLinkActive="active" class="nav-item">
+        <img
+          src="assets/icons/product-svgrepo-com.svg"
+          alt="Add Category Icon"
+          width="30"
+        />
         <span>Add Category</span>
       </a>
-    </div>
-    <div class="side-nav-item">
-      <a routerLink="add-products" routerLinkActive="active">
-        <div>
-          <p-image
-            src="assets/icons/category-svgrepo-com.svg"
-            alt="Add Products Icon"
-            width="30"
-          />
-        </div>
+
+      <a routerLink="add-products" routerLinkActive="active" class="nav-item">
+        <img
+          src="assets/icons/category-svgrepo-com.svg"
+          alt="Add Products Icon"
+          width="30"
+        />
         <span>Add Products</span>
       </a>
-    </div>
-    <div class="side-nav-item">
-      <a routerLink="add-subcategory" routerLinkActive="active">
-        <div>
-          <p-image
-            src="assets/icons/category-new-svgrepo-com.svg"
-            alt=">Add Subcategory Icon"
-            width="30"
-          />
-        </div>
+
+      <a
+        routerLink="add-subcategory"
+        routerLinkActive="active"
+        class="nav-item"
+      >
+        <img
+          src="assets/icons/category-new-svgrepo-com.svg"
+          alt="Add Subcategory Icon"
+          width="30"
+        />
         <span>Add Subcategory</span>
       </a>
-    </div>
-    <div class="side-nav-item">
-      <a routerLink="all-orders" routerLinkActive="active">
-        <div>
-          <p-image
-            src="assets/icons/order-1-svgrepo-com.svg"
-            alt="All Orders Icon"
-            width="30"
-          />
-        </div>
+
+      <a routerLink="all-orders" routerLinkActive="active" class="nav-item">
+        <img
+          src="assets/icons/order-1-svgrepo-com.svg"
+          alt="All Orders Icon"
+          width="30"
+        />
         <span>All Orders</span>
       </a>
-    </div>
-    <div class="side-nav-item">
-      <a routerLink="all-products" routerLinkActive="active">
-        <div>
-          <p-image
-            src="assets/icons/product-management-svgrepo-com.svg"
-            alt="All Products Icon"
-            width="30"
-          />
-        </div>
+
+      <a routerLink="all-products" routerLinkActive="active" class="nav-item">
+        <img
+          src="assets/icons/product-management-svgrepo-com.svg"
+          alt="All Products Icon"
+          width="30"
+        />
         <span>All Products</span>
       </a>
-    </div>
-    <div class="side-nav-item">
-      <a routerLink="all-order-details" routerLinkActive="active">
-        <div>
-          <p-image
-            src="assets/icons/order-svgrepo-com.svg"
-            alt="All Orders Details Icon"
-            width="30"
-          />
-        </div>
+
+      <a
+        routerLink="all-order-details"
+        routerLinkActive="active"
+        class="nav-item"
+      >
+        <img
+          src="assets/icons/order-svgrepo-com.svg"
+          alt="All Orders Details Icon"
+          width="30"
+        />
         <span>All Orders Details</span>
       </a>
-    </div>
-    <div class="side-nav-item">
-      <p-button label="Log out" (onClick)="onLogout()" />
-    </div>
+
+      <!-- Logout Button -->
+      <button (click)="onLogout()" class="btn btn-danger">Log out</button>
+    </nav>
   </aside>
 
   <!-- Main Content Area -->
-  <main class="contect">
-    <div class="contect-inner">
+  <main class="main-content">
+    <div class="content-inner">
       <router-outlet></router-outlet>
     </div>
   </main>

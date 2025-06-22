@@ -1,12 +1,10 @@
 import { Component, EventEmitter, Output } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormControl } from '@angular/forms';
-import { Image } from 'primeng/image';
 
 @Component({
   standalone: true,
   selector: 'app-file-upload',
-  imports: [CommonModule, ReactiveFormsModule,Image],
+  imports: [ReactiveFormsModule],
   templateUrl: './file-upload.component.html',
   styleUrl: './file-upload.component.scss',
 })

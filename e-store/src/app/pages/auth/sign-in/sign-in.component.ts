@@ -1,7 +1,4 @@
 import { Component, inject, OnInit } from '@angular/core';
-import { DividerModule } from 'primeng/divider';
-import { ButtonModule } from 'primeng/button';
-import { InputTextModule } from 'primeng/inputtext';
 import {
   FormGroup,
   FormControl,
@@ -14,7 +11,7 @@ import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-sign-in',
-  imports: [DividerModule, ButtonModule, InputTextModule, ReactiveFormsModule],
+  imports: [ReactiveFormsModule],
   standalone: true,
   templateUrl: './sign-in.component.html',
   styleUrl: './sign-in.component.scss',

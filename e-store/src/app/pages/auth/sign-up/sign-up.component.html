@@ -1,83 +1,112 @@
 <div class="card">
-  <div class="flex flex-col md:flex-row">
-    <div
-      class="w-full md:w-5/12 flex flex-col items-center justify-center gap-3 py-5"
-    >
-      <form [formGroup]="signupForm">
-        <div class="flex flex-col gap-2">
-          <label for="user-name">User Name</label>
-          <input pInputText id="user-name" type="text" formControlName="name" />
-        </div>
-        @if(signupForm.get('name')?.invalid && signupForm.get('name')?.touched){
-        <small class="text-red-500">User name requierd.</small>
-        }
-        <div class="flex flex-col gap-2">
-          <label for="email">email</label>
-          <input pInputText id="email" type="text" formControlName="email" />
-        </div>
-        @if(signupForm.get('email')?.invalid &&
-        signupForm.get('email')?.touched){
-        <small class="text-red-500">Please enter a valid email address.</small>
-        }
-
-        <div class="flex flex-col gap-2">
-          <label for="password">Password</label>
+  <div class="form-container">
+    <!-- Left: Sign Up Form -->
+    <div class="signup-form-wrapper">
+      <form [formGroup]="signupForm" class="signup-form">
+        <!-- User Name -->
+        <div class="form-group">
+          <label for="user-name" class="form-label">User Name</label>
           <input
-            pInputText
+            id="user-name"
+            type="text"
+            formControlName="name"
+            class="form-input"
+          />
+          @if (signupForm.get('name')?.invalid && signupForm.get('name')?.touched) {
+            <small class="error-message">User name required.</small>
+          }
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+          <label for="email" class="form-label">Email</label>
+          <input
+            id="email"
+            type="text"
+            formControlName="email"
+            class="form-input"
+          />
+          @if (signupForm.get('email')?.invalid && signupForm.get('email')?.touched) {
+            <small class="error-message">Please enter a valid email address.</small>
+          }
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+          <label for="password" class="form-label">Password</label>
+          <input
             id="password"
             type="password"
             formControlName="password"
+            class="form-input"
           />
+          @if (signupForm.get('password')?.invalid && signupForm.get('password')?.touched) {
+            <small class="error-message">Password required.</small>
+          }
         </div>
-        @if(signupForm.get('password')?.invalid &&
-        signupForm.get('password')?.touched){
-        <small class="text-red-500">Password requierd.</small>
-        }
-        <div class="flex flex-col gap-2">
-          <label for="confirm-password">Confirm Password</label>
+
+        <!-- Confirm Password -->
+        <div class="form-group">
+          <label for="confirm-password" class="form-label">Confirm Password</label>
           <input
-            pInputText
             id="confirm-password"
             type="password"
             formControlName="passwordConfirm"
+            class="form-input"
           />
+          @if (signupForm.errors?.['passwordMismatch'] && signupForm.get('passwordConfirm')?.touched) {
+            <small class="error-message">Passwords do not match.</small>
+          }
         </div>
-        @if(signupForm.errors?.['passwordMismatch'] &&
-        signupForm.get('passwordConfirm')?.touched){
-        <small class="text-red-500">Passwords do not match.</small>
-        }
-        <div class="flex flex-col gap-2">
-          <label for="phone">phone</label>
-          <input pInputText id="phone" type="tel" formControlName="phone" />
+
+        <!-- Phone -->
+        <div class="form-group">
+          <label for="phone" class="form-label">Phone</label>
+          <input
+            id="phone"
+            type="tel"
+            formControlName="phone"
+            class="form-input"
+          />
+          @if (signupForm.get('phone')?.invalid && signupForm.get('phone')?.touched) {
+            <small class="error-message">Please enter a valid phone number.</small>
+          }
         </div>
-        @if(signupForm.get('phone')?.invalid &&
-        signupForm.get('phone')?.touched){
-        <small class="text-red-500">Please enter a valid phone number.</small>
-        }
       </form>
-      <div>
-        <p-button
-          label="Sign Up"
-          icon="pi pi-user"
-          (onClick)="OnSubmit()"
+
+      <!-- Sign Up Button -->
+      <div class="form-actions">
+        <button
+          (click)="OnSubmit()"
           [disabled]="signupForm.invalid"
-        />
+          class="btn btn-primary"
+        >
+          Sign Up
+        </button>
       </div>
     </div>
-    <div class="w-full md:w-2/12">
-      <p-divider layout="vertical" class="!hidden md:!flex"
-        ><b>OR</b></p-divider
-      >
-      <p-divider layout="horizontal" class="!flex md:!hidden" align="center"
-        ><b>OR</b></p-divider
-      >
+
+    <!-- Divider -->
+    <div class="divider-container">
+      <!-- Vertical on desktop -->
+      <div class="divider-vertical">
+        <div class="divider-line"></div>
+        <span class="divider-text">OR</span>
+        <div class="divider-line"></div>
+      </div>
+      <!-- Horizontal on mobile -->
+      <div class="divider-horizontal">
+        <div class="divider-line"></div>
+        <span class="divider-text">OR</span>
+        <div class="divider-line"></div>
+      </div>
     </div>
-    <div class="w-full md:w-5/12 flex items-center justify-center py-5">
-      <p-button
-        label="Login"
-        icon="pi pi-user-plus"
-        (onClick)="OnSignIn()"
-      />
+
+    <!-- Right: Login Button -->
+    <div class="login-button-wrapper">
+      <button (click)="OnSignIn()" class="btn btn-secondary">
+        Login
+      </button>
     </div>
   </div>
 </div>

@@ -1,18 +1,24 @@
 <div class="wrapper">
-  <div>
-    <label for="file">Select brand image</label>
+  <!-- File Upload Component -->
+  <div class="form-group">
+    <label for="file" class="form-label"> Select brand image </label>
     <app-file-upload></app-file-upload>
   </div>
-  <label for="brand-name">Brand name</label>
-  <input
-    pInputText
-    id="brand-name"
-    type="text"
-    formControlName="name"
-    pSize="large"
-    placeholder="Brand Name"
-  />
-  <div>
-    <p-button (click)="OnSubmit()" label="Save" />
+
+  <!-- Brand Name Input -->
+  <div class="form-group">
+    <label for="brand-name" class="form-label"> Brand name </label>
+    <input
+      id="brand-name"
+      type="text"
+      formControlName="name"
+      placeholder="Brand Name"
+      class="form-input"
+    />
+  </div>
+
+  <!-- Submit Button -->
+  <div class="form-actions">
+    <button (click)="OnSubmit()" class="btn btn-primary">Save</button>
   </div>
 </div>
