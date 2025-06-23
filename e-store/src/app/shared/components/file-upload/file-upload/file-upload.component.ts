@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Output } from '@angular/core';
+import { Component, ElementRef, EventEmitter, Input, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { ReactiveFormsModule, FormControl } from '@angular/forms';
 
 @Component({
@@ -12,7 +12,22 @@ export class FileUploadComponent {
   @Output() fileSelected = new EventEmitter<File>();
   fileControl = new FormControl<File | null>(null);
   previewUrl: string | null = null;
+  @Input() reset = false;
+@ViewChild('fileInput') fileInput!: ElementRef;
 
+  ngOnChanges(changes: SimpleChanges) {
+    if (changes['reset']?.currentValue === true) {
+      this.clearFile();
+    }
+  }
+
+  clearFile() {
+    this.previewUrl = null;
+    const fileInput = this.fileInput.nativeElement as HTMLInputElement;
+    if (fileInput) {
+      fileInput.value = '';
+    }
+  }
   triggerFileInput() {
     const input =
       document.querySelector<HTMLInputElement>('input[type="file"]');

@@ -1,7 +1,6 @@
 import { inject, Injectable } from '@angular/core';
-import { IAuthResponse } from '../../types/auth-response';
 import { ApiService } from '../../../shared/services/api.service';
-import { ISignUp } from '../../types/sign-up';
+import { IAuthResponse, ISignUp } from '../../types/auth';
 
 @Injectable({
   providedIn: 'root',

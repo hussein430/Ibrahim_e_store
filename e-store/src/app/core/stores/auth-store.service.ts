@@ -7,7 +7,7 @@ import {
   withMethods,
   withState,
 } from '@ngrx/signals';
-import { IAuthResponse } from '../types/auth-response';
+import { IAuthResponse } from '../types/auth';
 
 export type UserState = {
   user: IAuthResponse['data'] | null;

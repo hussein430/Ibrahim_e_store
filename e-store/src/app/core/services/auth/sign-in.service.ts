@@ -1,8 +1,8 @@
 import { inject, Injectable } from '@angular/core';
 import { ApiService } from '../../../shared/services/api.service';
 import { Router } from '@angular/router';
-import { IAuthResponse } from '../../types/auth-response';
 import { UserStore } from '../../stores/auth-store.service';
+import { IAuthResponse } from '../../types/auth';
 
 @Injectable()
 export class SignInService {

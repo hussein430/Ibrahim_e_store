@@ -1,8 +1,9 @@
 import { inject, Injectable } from '@angular/core';
 import { ApiService } from '../../../shared/services/api.service';
-import { IBrand } from '../../types/brand';
 import { ApiQueryParams } from '../../types/query-params';
 import { HttpParams } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { IBrandApiResponse, IBrandReq } from '../../types/brand';
 
 @Injectable({
   providedIn: 'root',
@@ -10,7 +11,7 @@ import { HttpParams } from '@angular/common/http';
 export class BrandService {
   private readonly _apiService = inject(ApiService);
 
-  create(brand: IBrand) {
+  create(brand: IBrandReq) {
     return this._apiService.post('brand', brand);
   }
   getAll(params: ApiQueryParams) {
@@ -21,13 +22,13 @@ export class BrandService {
       }
     }
 
-    return this._apiService.get('brand', httpParams);
+    return this._apiService.get<IBrandApiResponse>('brand', httpParams);
   }
 
   getByAdi(id: string) {
     return this._apiService.getById('brand', id);
   }
-  update(id: string, brand: IBrand) {
+  update(id: string, brand: IBrandReq) {
     return this._apiService.put(`brand`, id, brand);
   }
   delete(id: string) {

@@ -8,7 +8,7 @@ import {
 import { ApiService } from '../../../shared/services/api.service';
 import { Router } from '@angular/router';
 import { SignUpService } from '../../../core/services/auth/sign-up.service';
-import { ISignUp } from '../../../core/types/sign-up';
+import { ISignUp } from '../../../core/types/auth';
 
 @Component({
   selector: 'app-sign-up',
