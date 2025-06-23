@@ -3,7 +3,6 @@ import { BrandService } from '../brand/brand.service';
 import { ApiQueryParams } from '../../types/query-params';
 import { BrandStore } from '../../stores/brand-store.service';
 import { IBrandReq } from '../../types/brand';
-import { error } from 'console';
 
 @Injectable({
   providedIn: 'root',
@@ -22,7 +21,7 @@ export class AdminBrandService {
       },
     });
   }
-  create(brand: IBrandReq) {
+  create(brand: IBrandReq | FormData) {
     return this.brandServices.create(brand)
   }
   getById(id: string) {

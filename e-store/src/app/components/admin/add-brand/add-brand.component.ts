@@ -45,19 +45,24 @@ export class AddBrandComponent implements OnInit {
   onSubmit() {
     if (this.brandForm.invalid) return;
 
-    const brand: IBrandReq = {
-      name: this.brandForm.value.name ?? '',
-      image: this.selectedFile ? this.selectedFile.name : '',
-    };
-    this.adminBrandService.create(brand).subscribe({
+    if (!this.selectedFile) {
+      console.error('No file selected!');
+      return;
+    }
+
+    const formData = new FormData();
+    formData.append('name', this.brandForm.value.name ?? '');
+    formData.append('image', this.selectedFile, this.selectedFile.name);
+
+    this.adminBrandService.create(formData).subscribe({
       next: (response) => {
-        console.log('brand posted successfuly :' + response);
+        console.log('brand posted successfully:', response);
         this.brandForm.reset();
         this.selectedFile = null;
         this.resetImage = true;
       },
       error: (error) => {
-        console.log('there is error in createing brand :' + error);
+        console.log('there is error in creating category:', error);
       },
     });
   }

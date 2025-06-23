@@ -1,4 +1,12 @@
-import { Component, ElementRef, EventEmitter, Input, Output, SimpleChanges, ViewChild } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  EventEmitter,
+  Input,
+  Output,
+  SimpleChanges,
+  ViewChild,
+} from '@angular/core';
 import { ReactiveFormsModule, FormControl } from '@angular/forms';
 
 @Component({
@@ -13,7 +21,7 @@ export class FileUploadComponent {
   fileControl = new FormControl<File | null>(null);
   previewUrl: string | null = null;
   @Input() reset = false;
-@ViewChild('fileInput') fileInput!: ElementRef;
+  @ViewChild('fileInput') fileInput!: ElementRef;
 
   ngOnChanges(changes: SimpleChanges) {
     if (changes['reset']?.currentValue === true) {
@@ -29,9 +37,7 @@ export class FileUploadComponent {
     }
   }
   triggerFileInput() {
-    const input =
-      document.querySelector<HTMLInputElement>('input[type="file"]');
-    input?.click();
+    this.fileInput.nativeElement.click();
   }
 
   onFileChange(event: Event) {
@@ -49,4 +55,5 @@ export class FileUploadComponent {
       reader.readAsDataURL(file);
     }
   }
+  
 }

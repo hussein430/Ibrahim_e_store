@@ -11,7 +11,7 @@ import { IBrandApiResponse, IBrandReq } from '../../types/brand';
 export class BrandService {
   private readonly _apiService = inject(ApiService);
 
-  create(brand: IBrandReq) {
+  create(brand: IBrandReq | FormData) {
     return this._apiService.post('brand', brand);
   }
   getAll(params: ApiQueryParams) {
