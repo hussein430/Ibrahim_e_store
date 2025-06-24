@@ -27,7 +27,7 @@ export const CategoryStore = signalStore(
   { providedIn: 'root' },
   withState(initialState),
   withComputed(({ category }) => ({
-    hasBrands: computed(() => category().length > 0),
+    hasCategory: computed(() => category().length > 0),
   })),
   withMethods((store) => ({
     setCategory(response: ICategoryApiResponse) {

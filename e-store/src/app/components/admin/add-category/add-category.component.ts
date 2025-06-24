@@ -8,7 +8,6 @@ import {
   Validators,
 } from '@angular/forms';
 import { FileUploadComponent } from '../../../shared/components/file-upload/file-upload/file-upload.component';
-import { ApiService } from '../../../shared/services/api.service';
 import { CategoryService } from '../../../core/services/category/category.service';
 
 @Component({
@@ -16,13 +15,13 @@ import { CategoryService } from '../../../core/services/category/category.servic
   imports: [FileUploadComponent, ReactiveFormsModule],
   templateUrl: './add-category.component.html',
   styleUrl: './add-category.component.scss',
-  providers: [ApiService, CategoryService, AdminCategoryService],
+  providers: [CategoryService, AdminCategoryService],
 })
 export class AddCategoryComponent {
   selectedFile: File | null = null;
   resetImage = false;
 
-  private readonly adminBrandService = inject(AdminCategoryService);
+  private readonly adminCategoryService = inject(AdminCategoryService);
   private _formBuilder = inject(FormBuilder);
   categoryForm!: FormGroup<{
     name: FormControl<string>;
@@ -53,7 +52,7 @@ export class AddCategoryComponent {
     formData.append('name', this.categoryForm.value.name ?? '');
     formData.append('image', this.selectedFile, this.selectedFile.name);
 
-    this.adminBrandService.create(formData).subscribe({
+    this.adminCategoryService.create(formData).subscribe({
       next: (response) => {
         console.log('brand posted successfully:', response);
         this.categoryForm.reset();

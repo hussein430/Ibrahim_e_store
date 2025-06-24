@@ -7,8 +7,6 @@ import {
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
-import { IProduct } from '../../../core/types/product';
-import { ApiService } from '../../../shared/services/api.service';
 import { ProductService } from '../../../core/services/products/products.service';
 import { AdminProductService } from '../../../core/services/admin/admin-product.service';
 
@@ -17,7 +15,7 @@ import { AdminProductService } from '../../../core/services/admin/admin-product.
   imports: [ReactiveFormsModule, CommonModule],
   templateUrl: './add-products.component.html',
   styleUrl: './add-products.component.scss',
-  providers: [AdminProductService, ApiService, ProductService],
+  providers: [AdminProductService, ProductService],
 })
 export class AddProductsComponent implements OnInit {
   productForm!: FormGroup;

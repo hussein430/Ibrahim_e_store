@@ -27,7 +27,7 @@ export const ProductStore = signalStore(
   { providedIn: 'root' },
   withState(initialState),
   withComputed(({ products: brands }) => ({
-    hasBrands: computed(() => brands().length > 0),
+    hasProducts: computed(() => brands().length > 0),
   })),
   withMethods((store) => ({
     setProducts(response: IProductsApiResponse) {

@@ -8,8 +8,6 @@ import {
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
-import { IBrandReq } from '../../../core/types/brand';
-import { ApiService } from '../../../shared/services/api.service';
 import { BrandService } from '../../../core/services/brand/brand.service';
 
 @Component({
@@ -17,7 +15,7 @@ import { BrandService } from '../../../core/services/brand/brand.service';
   imports: [FileUploadComponent, ReactiveFormsModule],
   templateUrl: './add-brand.component.html',
   styleUrl: './add-brand.component.scss',
-  providers: [ApiService, BrandService, AdminBrandService],
+  providers: [BrandService, AdminBrandService],
 })
 export class AddBrandComponent implements OnInit {
   selectedFile: File | null = null;
