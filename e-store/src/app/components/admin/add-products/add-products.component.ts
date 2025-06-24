@@ -102,6 +102,11 @@ export class AddProductsComponent implements OnInit {
 
     if (file) {
       this.productForm.get('imageCover')?.setValue(file);
+      const reader = new FileReader();
+      reader.onload = () => {
+        this.imageCover = reader.result as string;
+      };
+      reader.readAsDataURL(file);
     }
   }
 
