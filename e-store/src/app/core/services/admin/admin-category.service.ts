@@ -1,12 +1,9 @@
 import { inject, Injectable } from '@angular/core';
 import { ApiQueryParams } from '../../types/query-params';
-import { CategoryService } from '../brand/category.service';
+import { CategoryService } from '../category/category.service';
 import { CategoryStore } from '../../stores/category-store.service';
 import { ICategoryReq } from '../../types/category';
-
-@Injectable({
-  providedIn: 'root',
-})
+@Injectable()
 export class AdminCategoryService {
   private readonly categoryServices = inject(CategoryService);
   readonly categoryState = inject(CategoryStore);

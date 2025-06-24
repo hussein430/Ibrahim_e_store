@@ -2,9 +2,7 @@ import { inject, Injectable } from '@angular/core';
 import { ApiService } from '../../../shared/services/api.service';
 import { IAuthResponse, ISignUp } from '../../types/auth';
 
-@Injectable({
-  providedIn: 'root',
-})
+@Injectable()
 export class SignUpService {
   private readonly _apiService = inject(ApiService);
   private signINSorceData(user: ISignUp) {

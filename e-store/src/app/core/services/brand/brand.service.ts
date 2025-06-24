@@ -2,12 +2,8 @@ import { inject, Injectable } from '@angular/core';
 import { ApiService } from '../../../shared/services/api.service';
 import { ApiQueryParams } from '../../types/query-params';
 import { HttpParams } from '@angular/common/http';
-import { Observable } from 'rxjs';
 import { IBrandApiResponse, IBrandReq } from '../../types/brand';
-
-@Injectable({
-  providedIn: 'root',
-})
+@Injectable()
 export class BrandService {
   private readonly _apiService = inject(ApiService);
 

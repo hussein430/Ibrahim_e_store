@@ -7,10 +7,9 @@ import {
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
-import { ICategoryReq } from '../../../core/types/category';
 import { FileUploadComponent } from '../../../shared/components/file-upload/file-upload/file-upload.component';
 import { ApiService } from '../../../shared/services/api.service';
-import { CategoryService } from '../../../core/services/brand/category.service';
+import { CategoryService } from '../../../core/services/category/category.service';
 
 @Component({
   selector: 'app-add-category',

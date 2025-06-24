@@ -3,10 +3,7 @@ import { ApiService } from '../../../shared/services/api.service';
 import { ApiQueryParams } from '../../types/query-params';
 import { HttpParams } from '@angular/common/http';
 import { ICategoryApiResponse, ICategoryReq } from '../../types/category';
-
-@Injectable({
-  providedIn: 'root',
-})
+@Injectable()
 export class CategoryService {
   private readonly _apiService = inject(ApiService);
 
