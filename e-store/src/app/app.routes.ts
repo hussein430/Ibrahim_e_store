@@ -10,9 +10,8 @@ import { UserLayoutComponent } from './layouts/user-layout/user-layout.component
 
 // Standalone Pages
 import { HomeComponent } from './pages/home/home.component';
-import { AuthComponent } from './pages/auth/auth.component';
-import { AdminComponent } from './pages/admin/admin.component';
-import { UserComponent } from './pages/user/user.component';
+import { AdminComponentPage } from './pages/admin/admin.component';
+import { UserComponentPage } from './pages/user/user.component';
 
 export const routes: Routes = [
   {
@@ -79,55 +78,62 @@ export const routes: Routes = [
     path: 'admin',
     component: AdminLayoutComponent,
     children: [
-      { path: '', component: AdminComponent },
+      { path: '', component: AdminComponentPage },
       {
-        path: 'add-brand',
+        path: 'brands',
         loadComponent: () =>
-          import('./components/admin/add-brand/add-brand.component').then(
-            (m) => m.AddBrandComponent
+          import('./pages/admin/brands/brands.component').then(
+            (m) => m.BrandsComponentPage
           ),
       },
       {
-        path: 'add-category',
+        path: 'categories',
         loadComponent: () =>
-          import('./components/admin/add-category/add-category.component').then(
-            (m) => m.AddCategoryComponent
+          import('./pages/admin/categories/categories.component').then(
+            (m) => m.CategoriesComponentPage
           ),
       },
       {
-        path: 'add-products',
+        path: 'products',
         loadComponent: () =>
-          import('./components/admin/add-products/add-products.component').then(
-            (m) => m.AddProductsComponent
+          import('./pages/admin/products/products.component').then(
+            (m) => m.ProductsComponentPage
           ),
       },
       {
-        path: 'add-subcategory',
+        path: 'subcategories',
         loadComponent: () =>
-          import(
-            './components/admin/add-subcategory/add-subcategory.component'
-          ).then((m) => m.AddSubcategoryComponent),
-      },
-      {
-        path: 'all-orders',
-        loadComponent: () =>
-          import('./components/admin/all-orders/all-orders.component').then(
-            (m) => m.AllOrdersComponent
+          import('./pages/admin/subcategories/subcategories.component').then(
+            (m) => m.SubcategoriesComponentPage
           ),
       },
       {
-        path: 'all-products',
+        path: 'orders',
         loadComponent: () =>
-          import('./components/admin/all-products/all-products.component').then(
-            (m) => m.AllProductsComponent
+          import('./pages/admin/orders/orders.component').then(
+            (m) => m.OrdersComponentPage
           ),
       },
       {
-        path: 'all-order-details',
+        path: 'coupons',
         loadComponent: () =>
-          import(
-            './components/admin/all-order-details/all-order-details.component'
-          ).then((m) => m.AllOrderDetailsComponent),
+          import('./pages/admin/coupons/coupons.component').then(
+            (m) => m.CouponsComponentPage
+          ),
+      },
+      {
+        path: 'users',
+        loadComponent: () =>
+          import('./pages/admin/users/users.component').then(
+            (m) => m.UsersComponentPage
+          ),
+      },
+      {
+        path: 'settings',
+        loadComponent: () =>
+          import('./pages/admin/settings/settings.component').then(
+            (m) => m.SettingsComponentPage
+          ),
       },
     ],
   },
@@ -136,47 +142,40 @@ export const routes: Routes = [
     path: 'user',
     component: UserLayoutComponent,
     children: [
-      { path: '', component: UserComponent },
+      { path: '', component: UserComponentPage },
       {
-        path: 'add-address',
+        path: 'address',
         loadComponent: () =>
-          import('./components/user/add-address/add-address.component').then(
-            (m) => m.AddAddressComponent
+          import('./pages/user/address/address.component').then(
+            (m) => m.AddressComponentPage
           ),
       },
       {
-        path: 'all-address',
+        path: 'orders',
         loadComponent: () =>
-          import('./components/user/all-address/all-address.component').then(
-            (m) => m.AllAddressComponent
+          import('./pages/user/orders/orders.component').then(
+            (m) => m.OrdersComponentPage
           ),
       },
       {
-        path: 'all-orders',
+        path: 'products',
         loadComponent: () =>
-          import('./components/user/all-orders/all-orders.component').then(
-            (m) => m.AllOrdersComponent
+          import('./pages/user/products/products.component').then(
+            (m) => m.ProductsComponentPage
           ),
       },
       {
-        path: 'edit-address',
+        path: 'my-account',
         loadComponent: () =>
-          import('./components/user/edit-address/edit-address.component').then(
-            (m) => m.EditAddressComponent
+          import('./pages/user/my-account/my-account.component').then(
+            (m) => m.MyAccountComponentPage
           ),
       },
       {
-        path: 'favorite-products',
+        path: 'settings',
         loadComponent: () =>
-          import(
-            './components/user/favorite-products/favorite-products.component'
-          ).then((m) => m.FavoriteProductsComponent),
-      },
-      {
-        path: 'profile',
-        loadComponent: () =>
-          import('./components/user/user-profile/user-profile.component').then(
-            (m) => m.UserProfileComponent
+          import('./pages/user/settings/settings.component').then(
+            (m) => m.SettingsComponentPage
           ),
       },
     ],

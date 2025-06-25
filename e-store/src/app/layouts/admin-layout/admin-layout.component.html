@@ -21,77 +21,64 @@
 
     <!-- Navigation Links -->
     <nav class="nav-links">
-      <a routerLink="add-brand" routerLinkActive="active" class="nav-item">
-        <img
-          src="assets/icons/tags-category-categories-labels-svgrepo-com.svg"
-          alt="Add Brand Icon"
-          width="30"
-        />
-        <span>Add Brand</span>
+      <a routerLink="brands" routerLinkActive="active" class="nav-item">
+        <img src="assets/icons/brands-admin.svg" alt="Brand Icon" width="30" />
+        <span>Brand</span>
       </a>
 
-      <a routerLink="add-category" routerLinkActive="active" class="nav-item">
+      <a routerLink="categories" routerLinkActive="active" class="nav-item">
         <img
-          src="assets/icons/product-svgrepo-com.svg"
-          alt="Add Category Icon"
+          src="assets/icons/categories-admin.svg"
+          alt="Category Icon"
           width="30"
         />
-        <span>Add Category</span>
+        <span>Categories</span>
       </a>
 
-      <a routerLink="add-products" routerLinkActive="active" class="nav-item">
+      <a routerLink="products" routerLinkActive="active" class="nav-item">
         <img
-          src="assets/icons/category-svgrepo-com (2).svg"
-          alt="Add Products Icon"
+          src="assets/icons/products-admin.svg"
+          alt="Products Icon"
           width="30"
         />
-        <span>Add Products</span>
+        <span>Products</span>
       </a>
 
-      <a
-        routerLink="add-subcategory"
-        routerLinkActive="active"
-        class="nav-item"
-      >
+      <a routerLink="subcategories" routerLinkActive="active" class="nav-item">
         <img
-          src="assets/icons/category-svgrepo-com (1).svg"
-          alt="Add Subcategory Icon"
+          src="assets/icons/subcategory-admin.svg"
+          alt="Subcategory Icon"
           width="30"
         />
-        <span>Add Subcategory</span>
+        <span>Subcategory</span>
       </a>
 
-      <a routerLink="all-orders" routerLinkActive="active" class="nav-item">
+      <a routerLink="orders" routerLinkActive="active" class="nav-item">
+        <img src="assets/icons/orders-admin.svg" alt="Orders Icon" width="30" />
+        <span>Orders</span>
+      </a>
+
+      <a routerLink="coupons" routerLinkActive="active" class="nav-item">
         <img
-          src="assets/icons/order-1-svgrepo-com.svg"
-          alt="All Orders Icon"
+          src="assets/icons/coupons-admin.svg"
+          alt="Coupons Icon"
           width="30"
         />
-        <span>All Orders</span>
+        <span>Coupons</span>
       </a>
 
-      <a routerLink="all-products" routerLinkActive="active" class="nav-item">
+      <a routerLink="users" routerLinkActive="active" class="nav-item">
+        <img src="assets/icons/users-admin.svg" alt="Users Icon" width="30" />
+        <span>Users</span>
+      </a>
+      <a routerLink="settings" routerLinkActive="active" class="nav-item">
         <img
-          src="assets/icons/product-management-svgrepo-com.svg"
-          alt="All Products Icon"
+          src="assets/icons/settings-admin.svg"
+          alt="Settings Icon"
           width="30"
         />
-        <span>All Products</span>
+        <span>Settings</span>
       </a>
-
-      <a
-        routerLink="all-order-details"
-        routerLinkActive="active"
-        class="nav-item"
-      >
-        <img
-          src="assets/icons/order-svgrepo-com.svg"
-          alt="All Orders Details Icon"
-          width="30"
-        />
-        <span>All Orders Details</span>
-      </a>
-
       <!-- Logout Button -->
       <button (click)="onLogout()" class="btn btn-danger">Log out</button>
     </nav>
