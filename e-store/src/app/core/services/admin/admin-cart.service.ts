@@ -8,7 +8,7 @@ import {
   ICartUpdateCount,
 } from '../../types/cart';
 @Injectable()
-export class AdminBrandService {
+export class AdminCartService {
   private readonly cartServices = inject(CartService);
   readonly CartState = inject(CartStore);
 
@@ -39,7 +39,7 @@ export class AdminBrandService {
         console.log('cart item deleted successfily');
       },
       error: (error) => {
-        console.log('there is error in delete cart');
+        console.log('there is error in delete item cart');
         this.CartState.removeCart(id);
       },
     });
@@ -47,11 +47,11 @@ export class AdminBrandService {
   ClearCart() {
     this.cartServices.ClearCart().subscribe({
       next: (response) => {
-        console.log('cart deleted successfily');
+        console.log('cart cleard successfily');
         this.CartState.clearCart();
       },
       error: (error) => {
-        console.log('there is error in delete cart');
+        console.log('there is error in clear cart');
       },
     });
   }

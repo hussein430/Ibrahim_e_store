@@ -14,7 +14,7 @@ export interface IProduct {
 export interface IProductsApiResponse {
   status: string;
   length: number;
-  pageRuselts: {
+  pageResults: {
     page: number;
     limit: number;
     pageCount: number;

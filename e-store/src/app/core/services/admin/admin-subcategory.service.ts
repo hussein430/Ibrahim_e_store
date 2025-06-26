@@ -23,7 +23,7 @@ export class AdminSubcategoryService {
     return this.subcategoryServices.create(subcategory);
   }
   getById(id: string) {
-    return this.subcategoryServices.getByAdi(id);
+    return this.subcategoryServices.getById(id);
   }
 
   update(id: string, subcategory: ISubcategory) {

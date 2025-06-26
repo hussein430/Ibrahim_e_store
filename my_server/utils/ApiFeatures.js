@@ -64,7 +64,7 @@ class ApiFeatures {
       pageInfo.next = page + 1;
     }
     this.mongooQuery = this.mongooQuery.skip(skip).limit(limit);
-    this.pageRuselts = pageInfo;
+    this.pageResults = pageInfo;
     return this;
   }
 }

@@ -21,7 +21,7 @@ export class CouponService {
     return this._apiService.get<ICouponApiResponse>('coupon', httpParams);
   }
 
-  getByAdi(id: string) {
+  getById(id: string) {
     return this._apiService.getById('coupon', id);
   }
   update(id: string, coupon: ICoupon) {

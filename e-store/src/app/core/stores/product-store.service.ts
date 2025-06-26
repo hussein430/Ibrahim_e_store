@@ -34,8 +34,8 @@ export const ProductStore = signalStore(
       patchState(store, {
         products: response.data,
         total: response.length,
-        currentPage: response.pageRuselts.page,
-        pageCount: response.pageRuselts.pageCount,
+        currentPage: response.pageResults.page,
+        pageCount: response.pageResults.pageCount,
       });
     },
     clearProducts() {

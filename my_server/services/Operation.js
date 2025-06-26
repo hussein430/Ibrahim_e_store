@@ -58,10 +58,10 @@ exports.getAllData = (model) => {
       .pagination(docCount)
       .fieldsSelect()
       .search();
-    const { mongooQuery, pageRuselts } = apiFeatures;
+    const { mongooQuery, pageResults } = apiFeatures;
     const data = await mongooQuery;
     res
       .status(200)
-      .json({ status: "success", length: data.length, pageRuselts, data });
+      .json({ status: "success", length: data.length, pageResults, data });
   });
 };

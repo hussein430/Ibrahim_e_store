@@ -22,7 +22,7 @@ export class AdminCouponService {
     return this.couponServices.create(coupon);
   }
   getById(id: string) {
-    return this.couponServices.getByAdi(id);
+    return this.couponServices.getById(id);
   }
 
   update(id: string, coupon: ICoupon) {

@@ -21,7 +21,7 @@ export class BrandService {
     return this._apiService.get<IBrandApiResponse>('brand', httpParams);
   }
 
-  getByAdi(id: string) {
+  getById(id: string) {
     return this._apiService.getById('brand', id);
   }
   update(id: string, brand: IBrandReq) {

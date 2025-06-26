@@ -22,7 +22,7 @@ export class AdminBrandService {
     return this.brandServices.create(brand);
   }
   getById(id: string) {
-    return this.brandServices.getByAdi(id);
+    return this.brandServices.getById(id);
   }
 
   update(id: string, brand: IBrandReq) {

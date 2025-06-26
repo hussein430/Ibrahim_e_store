@@ -147,7 +147,7 @@ exports.checkoutSession = expressAsyncHandler(async (req, res, next) => {
     client_reference_id: req.params.cartId,
     metadata: req.body.shippingAddress,
   });
-  
+
   // Send session to response
   res.status(200).json({ status: "success", data });
 });

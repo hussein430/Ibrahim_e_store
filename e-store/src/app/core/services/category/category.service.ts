@@ -21,7 +21,7 @@ export class CategoryService {
     return this._apiService.get<ICategoryApiResponse>('category', httpParams);
   }
 
-  getByAdi(id: string) {
+  getById(id: string) {
     return this._apiService.getById('category', id);
   }
   update(id: string, category: ICategory) {

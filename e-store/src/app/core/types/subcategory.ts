@@ -7,7 +7,7 @@ export interface ISubcategory {
 export interface ISubcategoryApiResponse {
   status: string;
   length: number;
-  pageRuselts: {
+  pageResults: {
     page: number;
     limit: number;
     pageCount: number;

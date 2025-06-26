@@ -22,7 +22,7 @@ export class AdminCategoryService {
     return this.categoryServices.create(category);
   }
   getById(id: string) {
-    return this.categoryServices.getByAdi(id);
+    return this.categoryServices.getById(id);
   }
 
   update(id: string, category: ICategory) {

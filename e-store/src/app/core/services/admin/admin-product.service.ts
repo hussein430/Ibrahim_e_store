@@ -22,7 +22,7 @@ export class AdminProductService {
     return this.productServices.create(product);
   }
   getById(id: string) {
-    return this.productServices.getByAdi(id);
+    return this.productServices.getById(id);
   }
 
   update(id: string, product: IProduct) {

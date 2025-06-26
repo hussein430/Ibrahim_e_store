@@ -21,7 +21,7 @@ export class ProductService {
     return this._apiService.get<IProductsApiResponse>('product', httpParams);
   }
 
-  getByAdi(id: string) {
+  getById(id: string) {
     return this._apiService.getById('product', id);
   }
   update(id: string, product: IProduct) {

@@ -13,7 +13,7 @@ export interface IBrand {
 export interface IBrandApiResponse {
   status: string;
   length: number;
-  pageRuselts: {
+  pageResults: {
     page: number;
     limit: number;
     pageCount: number;

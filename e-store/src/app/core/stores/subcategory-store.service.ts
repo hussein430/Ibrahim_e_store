@@ -34,8 +34,8 @@ export const SubcategoryStore = signalStore(
       patchState(store, {
         subcategory: response.data,
         total: response.length,
-        currentPage: response.pageRuselts.page,
-        pageCount: response.pageRuselts.pageCount,
+        currentPage: response.pageResults.page,
+        pageCount: response.pageResults.pageCount,
       });
     },
     clearSubcategory() {

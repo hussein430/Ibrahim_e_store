@@ -8,7 +8,7 @@ export interface ICoupon {
 export interface ICouponApiResponse {
   status: string;
   length: number;
-  pageRuselts: {
+  pageResults: {
     page: number;
     limit: number;
     pageCount: number;

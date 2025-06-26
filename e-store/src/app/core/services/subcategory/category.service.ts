@@ -24,7 +24,7 @@ export class SubCategoryService {
     );
   }
 
-  getByAdi(id: string) {
+  getById(id: string) {
     return this._apiService.getById('subcategory', id);
   }
   update(id: string, category: ISubcategory) {
