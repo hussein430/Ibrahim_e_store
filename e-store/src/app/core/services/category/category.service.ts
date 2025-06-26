@@ -2,12 +2,12 @@ import { inject, Injectable } from '@angular/core';
 import { ApiService } from '../../../shared/services/api.service';
 import { ApiQueryParams } from '../../types/query-params';
 import { HttpParams } from '@angular/common/http';
-import { ICategoryApiResponse, ICategoryReq } from '../../types/category';
+import { ICategoryApiResponse, ICategory } from '../../types/category';
 @Injectable()
 export class CategoryService {
   private readonly _apiService = inject(ApiService);
 
-  create(category: ICategoryReq | FormData) {
+  create(category: ICategory | FormData) {
     return this._apiService.post('category', category);
   }
   getAll(params: ApiQueryParams) {
@@ -24,7 +24,7 @@ export class CategoryService {
   getByAdi(id: string) {
     return this._apiService.getById('category', id);
   }
-  update(id: string, category: ICategoryReq) {
+  update(id: string, category: ICategory) {
     return this._apiService.put(`category`, id, category);
   }
   delete(id: string) {

@@ -2,7 +2,7 @@ import { inject, Injectable } from '@angular/core';
 import { ApiQueryParams } from '../../types/query-params';
 import { CategoryService } from '../category/category.service';
 import { CategoryStore } from '../../stores/category-store.service';
-import { ICategoryReq } from '../../types/category';
+import { ICategory } from '../../types/category';
 @Injectable()
 export class AdminCategoryService {
   private readonly categoryServices = inject(CategoryService);
@@ -18,14 +18,14 @@ export class AdminCategoryService {
       },
     });
   }
-  create(category: ICategoryReq | FormData) {
+  create(category: ICategory | FormData) {
     return this.categoryServices.create(category);
   }
   getById(id: string) {
     return this.categoryServices.getByAdi(id);
   }
 
-  update(id: string, category: ICategoryReq) {
+  update(id: string, category: ICategory) {
     return this.categoryServices.update(id, category);
   }
 

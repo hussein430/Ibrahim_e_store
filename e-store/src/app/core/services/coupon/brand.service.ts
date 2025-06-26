@@ -2,12 +2,12 @@ import { inject, Injectable } from '@angular/core';
 import { ApiService } from '../../../shared/services/api.service';
 import { ApiQueryParams } from '../../types/query-params';
 import { HttpParams } from '@angular/common/http';
-import { ICouponApiResponse, ICouponReq } from '../../types/coupons';
+import { ICouponApiResponse, ICoupon } from '../../types/coupons';
 @Injectable()
 export class CouponService {
   private readonly _apiService = inject(ApiService);
 
-  create(coupon: ICouponReq | FormData) {
+  create(coupon: ICoupon | FormData) {
     return this._apiService.post('coupon', coupon);
   }
   getAll(params: ApiQueryParams) {
@@ -24,7 +24,7 @@ export class CouponService {
   getByAdi(id: string) {
     return this._apiService.getById('coupon', id);
   }
-  update(id: string, coupon: ICouponReq) {
+  update(id: string, coupon: ICoupon) {
     return this._apiService.put(`coupon`, id, coupon);
   }
   delete(id: string) {

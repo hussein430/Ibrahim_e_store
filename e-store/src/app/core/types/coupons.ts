@@ -1,9 +1,3 @@
-export interface ICouponReq {
-  name: string;
-  expire: Date;
-  discount: number;
-}
-
 export interface ICoupon {
   _id: string;
   name: string;

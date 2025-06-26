@@ -11,6 +11,7 @@ export interface ISignUp {
   passwordConfirm: string;
   phone: Number;
 }
+
 export interface IUserData {
   _id: string;
   name: string;

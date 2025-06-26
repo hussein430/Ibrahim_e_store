@@ -2,7 +2,7 @@ import { inject, Injectable } from '@angular/core';
 import { ApiQueryParams } from '../../types/query-params';
 import { SubCategoryService } from '../subcategory/category.service';
 import { SubcategoryStore } from '../../stores/subcategory-store.service';
-import { ISubcategoryReq } from '../../types/subcategory';
+import { ISubcategory } from '../../types/subcategory';
 
 @Injectable()
 export class AdminSubcategoryService {
@@ -19,14 +19,14 @@ export class AdminSubcategoryService {
       },
     });
   }
-  create(subcategory: ISubcategoryReq | FormData) {
+  create(subcategory: ISubcategory | FormData) {
     return this.subcategoryServices.create(subcategory);
   }
   getById(id: string) {
     return this.subcategoryServices.getByAdi(id);
   }
 
-  update(id: string, subcategory: ISubcategoryReq) {
+  update(id: string, subcategory: ISubcategory) {
     return this.subcategoryServices.update(id, subcategory);
   }
 

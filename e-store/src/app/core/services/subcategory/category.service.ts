@@ -2,12 +2,12 @@ import { inject, Injectable } from '@angular/core';
 import { ApiService } from '../../../shared/services/api.service';
 import { ApiQueryParams } from '../../types/query-params';
 import { HttpParams } from '@angular/common/http';
-import { ISubcategoryApiResponse, ISubcategoryReq } from '../../types/subcategory';
+import { ISubcategoryApiResponse, ISubcategory } from '../../types/subcategory';
 @Injectable()
 export class SubCategoryService {
   private readonly _apiService = inject(ApiService);
 
-  create(subcategory: ISubcategoryReq | FormData) {
+  create(subcategory: ISubcategory | FormData) {
     return this._apiService.post('subcategory', subcategory);
   }
   getAll(params: ApiQueryParams) {
@@ -18,13 +18,16 @@ export class SubCategoryService {
       }
     }
 
-    return this._apiService.get<ISubcategoryApiResponse>('subcategory', httpParams);
+    return this._apiService.get<ISubcategoryApiResponse>(
+      'subcategory',
+      httpParams
+    );
   }
 
   getByAdi(id: string) {
     return this._apiService.getById('subcategory', id);
   }
-  update(id: string, category: ISubcategoryReq) {
+  update(id: string, category: ISubcategory) {
     return this._apiService.put(`subcategory`, id, category);
   }
   delete(id: string) {

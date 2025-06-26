@@ -1,4 +1,5 @@
 export interface IBrandReq {
+  _id: string;
   name: string;
   image: string | null;
 }

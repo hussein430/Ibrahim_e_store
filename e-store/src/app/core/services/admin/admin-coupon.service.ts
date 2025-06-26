@@ -2,7 +2,7 @@ import { inject, Injectable } from '@angular/core';
 import { ApiQueryParams } from '../../types/query-params';
 import { CouponService } from '../coupon/brand.service';
 import { CouponStore } from '../../stores/coupon-store.service';
-import { ICouponReq } from '../../types/coupons';
+import { ICoupon } from '../../types/coupons';
 @Injectable()
 export class AdminCouponService {
   private readonly couponServices = inject(CouponService);
@@ -18,14 +18,14 @@ export class AdminCouponService {
       },
     });
   }
-  create(coupon: ICouponReq | FormData) {
+  create(coupon: ICoupon | FormData) {
     return this.couponServices.create(coupon);
   }
   getById(id: string) {
     return this.couponServices.getByAdi(id);
   }
 
-  update(id: string, coupon: ICouponReq) {
+  update(id: string, coupon: ICoupon) {
     return this.couponServices.update(id, coupon);
   }
 

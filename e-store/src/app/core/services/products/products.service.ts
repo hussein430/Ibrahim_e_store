@@ -2,12 +2,12 @@ import { inject, Injectable } from '@angular/core';
 import { ApiService } from '../../../shared/services/api.service';
 import { ApiQueryParams } from '../../types/query-params';
 import { HttpParams } from '@angular/common/http';
-import { IProductReq, IProductsApiResponse } from '../../types/product';
+import { IProduct, IProductsApiResponse } from '../../types/product';
 @Injectable()
 export class ProductService {
   private readonly _apiService = inject(ApiService);
 
-  create(product: IProductReq | FormData) {
+  create(product: IProduct | FormData) {
     return this._apiService.post('product', product);
   }
   getAll(params: ApiQueryParams) {
@@ -24,7 +24,7 @@ export class ProductService {
   getByAdi(id: string) {
     return this._apiService.getById('product', id);
   }
-  update(id: string, product: IProductReq) {
+  update(id: string, product: IProduct) {
     return this._apiService.put(`product`, id, product);
   }
   delete(id: string) {
