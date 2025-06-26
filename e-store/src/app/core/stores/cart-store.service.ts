@@ -7,10 +7,10 @@ import {
   withMethods,
   withState,
 } from '@ngrx/signals';
-import { CartData, CartResponse } from '../types/cart';
+import { ICartData, ICartResponse } from '../types/cart';
 
 interface CartState {
-  cart: CartData;
+  cart: ICartData;
   user: string;
   totalCartPrice: number;
   numOfCartItems: number;
@@ -30,7 +30,7 @@ export const CartStore = signalStore(
     hasCartItems: computed(() => cart().cartItems.length > 0),
   })),
   withMethods((store) => ({
-    setCart(response: CartResponse) {
+    setCart(response: ICartResponse) {
       patchState(store, {
         cart: response.data,
         user: response.data.user,

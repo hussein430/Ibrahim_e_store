@@ -5,10 +5,10 @@ export interface ICartAddProduct {
 export interface ICartUpdateCount {
   count: number;
 }
-export interface IApplayCoupon {
+export interface IApplyCoupon {
   couponName: string;
 }
-export interface CartItem {
+export interface ICartItem {
   _id: string;
   product: string;
   quantity: number;
@@ -16,14 +16,14 @@ export interface CartItem {
   price: number;
 }
 
-export interface CartData {
+export interface ICartData {
   _id: string;
-  cartItems: CartItem[];
+  cartItems: ICartItem[];
   user: string;
   totalCartPrice: number;
 }
 
-export interface CartResponse {
+export interface ICartResponse {
   numOfCartItems: number;
-  data: CartData;
+  data: ICartData;
 }
