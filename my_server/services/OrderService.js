@@ -5,9 +5,7 @@ const OrderModel = require("../models/OrderModel");
 const productModel = require("../models/ProductModel");
 const operation = require("./Operation");
 require("dotenv").config();
-const stripe = require("stripe")(
-  "***REMOVED***"
-);
+const stripe = require("stripe")(process.env.STRIPE_SECRET_KEY);
 //@desc create order with payment cash
 //@route post /api/v1/order/:cartId
 //@access protect/user
