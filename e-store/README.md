@@ -1,59 +1,124 @@
-# EStore
+# 🛒 E‑Store (Frontend Only) — Angular
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.3.
+## Overview
+E‑Store Frontend is a single‑page e‑commerce web app built with **Angular**.  
+It provides product browsing, search & filtering, cart management, authentication flows, and an order history UI.  
+This repository contains **only the client side** and is designed to communicate with a REST API backend.
 
-## Development server
+> 🙏 Originally bootstrapped by **@ibrahimalsamarrae** — thanks for the foundation. This frontend is being continued and improved.
 
-To start a local development server, run:
+---
 
+## Features
+- Responsive Angular UI (desktop & mobile)
+- Product listing, search, sorting, and filters
+- Product details page
+- Cart add/update/remove, persisted in storage
+- Auth flows (login/register) and protected routes
+- Profile & Orders pages (enabled when backend is available)
+- Error handling, loading states, and route guards
+
+---
+
+## Tech Stack
+- **Angular** (Angular CLI, Router, HttpClient)
+- **TypeScript**, **SCSS**
+- **RxJS** for reactive data flows
+
+---
+
+## Prerequisites
+- **Node.js** (LTS recommended)
+- **Angular CLI**
+  ```bash
+  npm i -g @angular/cli
+  ```
+
+---
+
+## Getting Started
 ```bash
-ng serve
+# Clone and enter the frontend repo
+git clone https://github.com/<your-username>/<your-frontend-repo>.git
+cd <your-frontend-repo>
+
+# Install dependencies
+npm install
+
+# Start the dev server
+ng serve -o
+# App runs at http://localhost:4200
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+---
 
-## Code scaffolding
+## Configuration (API base URL)
+Set the backend API base URL in Angular environments.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+**`src/environments/environment.ts`**
+```ts
+export const environment = {
+  production: false,
+  apiBaseUrl: 'http://localhost:5000/api/v1'
+};
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
+**`src/environments/environment.prod.ts`**
+```ts
+export const environment = {
+  production: true,
+  apiBaseUrl: 'https://your-backend-domain.com/api/v1'
+};
 ```
 
-## Building
+Use it in services:
+```ts
+import { HttpClient } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+import { environment } from '../../environments/environment';
 
-To build the project run:
-
-```bash
-ng build
+@Injectable({ providedIn: 'root' })
+export class ProductsService {
+  private base = environment.apiBaseUrl;
+  constructor(private http: HttpClient) {}
+  list(params?: any) {
+    return this.http.get(`${this.base}/products`, { params });
+  }
+}
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+---
 
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
+## NPM Scripts
 ```bash
-ng test
+npm start           # ng serve
+npm run build       # production build
+npm test            # unit tests (if configured)
+npm run lint        # linting (if configured)
 ```
 
-## Running end-to-end tests
+---
 
-For end-to-end (e2e) testing, run:
-
+## Build & Deploy
+Create an optimized production build:
 ```bash
-ng e2e
+ng build --configuration production
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Host the contents of `dist/<project-name>/` on any static host (Netlify, Vercel, Firebase Hosting, Nginx, etc.).
 
-## Additional Resources
+**GitHub Pages tip:** if deploying to `<user>.github.io/<repo>` set a base href:
+```bash
+ng build --configuration production --base-href "/<repo>/"
+```
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+---
+
+## Contributing
+PRs are welcome. For significant changes, open an issue first to discuss your idea.
+
+---
+
+## Acknowledgments
+- Original work and inspiration by **@ibrahimalsamarrae**.
+- Thanks to the Angular community for great tooling and docs.
